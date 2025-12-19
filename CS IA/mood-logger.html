@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How are you feeling today? - Mental Health Log</title>
+    <script>
+        (function() {
+            if (!sessionStorage.getItem('currentUser')) {
+                window.location.replace('index.html');
+            }
+        })();
+    </script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <nav class="navbar">
+            <h2>Mental Health Log</h2>
+            <div class="nav-links">
+                <a href="mood-logger.html" class="nav-link active">Log Mood</a>
+                <a href="summary.html" class="nav-link">Summary</a>
+                <button id="logoutBtn" class="btn btn-secondary">Logout</button>
+            </div>
+        </nav>
+        
+        <div class="main-content">
+            <div class="mood-card">
+                <h1>How are you feeling today?</h1>
+                <p class="subtitle">Select the emoji that best represents your current mood</p>
+                
+                <div class="mood-options" id="moodOptions">
+                    <button class="mood-btn" data-mood="1" data-emoji="😢" aria-label="Very Sad">
+                        <span class="emoji">😢</span>
+                        <span class="mood-label">Very Sad</span>
+                    </button>
+                    <button class="mood-btn" data-mood="2" data-emoji="😟" aria-label="Sad">
+                        <span class="emoji">😟</span>
+                        <span class="mood-label">Sad</span>
+                    </button>
+                    <button class="mood-btn" data-mood="3" data-emoji="😐" aria-label="Neutral">
+                        <span class="emoji">😐</span>
+                        <span class="mood-label">Neutral</span>
+                    </button>
+                    <button class="mood-btn" data-mood="4" data-emoji="🙂" aria-label="Happy">
+                        <span class="emoji">🙂</span>
+                        <span class="mood-label">Happy</span>
+                    </button>
+                    <button class="mood-btn" data-mood="5" data-emoji="😄" aria-label="Very Happy">
+                        <span class="emoji">😄</span>
+                        <span class="mood-label">Very Happy</span>
+                    </button>
+                </div>
+                
+                <div id="messageContainer" class="message-container"></div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.8.0/sql-wasm.js"></script>
+    <script src="database.js"></script>
+    <script src="auth.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mood Summary - Mental Health Log</title>
+    <script>
+        (function() {
+            if (!sessionStorage.getItem('currentUser')) {
+                window.location.replace('index.html');
+            }
+        })();
+    </script>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <nav class="navbar">
+            <h2>Mental Health Log</h2>
+            <div class="nav-links">
+                <a href="mood-logger.html" class="nav-link">Log Mood</a>
+                <a href="summary.html" class="nav-link active">Summary</a>
+                <button id="logoutBtn" class="btn btn-secondary">Logout</button>
+            </div>
+        </nav>
+        
+        <div class="main-content">
+            <div class="summary-card">
+                <h1>Your Mood Summary</h1>
+                <p class="subtitle">Track your emotional journey over time</p>
+                
+                <div id="therapistAlert" class="therapist-alert" style="display: none;">
+                    <div class="alert-content">
+                        <span class="alert-icon">⚠️</span>
+                        <div class="alert-text">
+                            <h3>Mood Trend Alert</h3>
+                            <p>The system has detected a consistent decline in your mood over the past several days. This is a simulated alert to demonstrate how technology could assist in early intervention.</p>
+                            <p><strong>Recommendation:</strong> Consider reaching out to the school therapist or a trusted adult to discuss your feelings. Remember, seeking support is a sign of strength.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="chart-container">
+                    <canvas id="moodChart"></canvas>
+                </div>
+                
+                <div class="mood-history">
+                    <h2>Recent Mood Entries</h2>
+                    <div id="moodHistory" class="history-list">
+                    </div>
+                </div>
+                
+                <div class="stats-container">
+                    <div class="stat-card">
+                        <h3>Total Entries</h3>
+                        <p id="totalEntries" class="stat-value">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Average Mood</h3>
+                        <p id="averageMood" class="stat-value">-</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Current Streak</h3>
+                        <p id="currentStreak" class="stat-value">0 days</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.8.0/sql-wasm.js"></script>
+    <script src="database.js"></script>
+    <script src="auth.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
+
